@@ -58,7 +58,7 @@ with tab1:
     st.plotly_chart(fig, use_container_width = True)
 
 with tab2:
-    rating = f.groupby("имя принцессы")["рейтинг IMDb"].mean().sort_values(ascending=False)
+    rating = f.groupby("название фильма")["рейтинг IMDb"].mean().sort_values(ascending=False)
     st.bar_chart(rating)
 
 with tab3:

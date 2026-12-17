@@ -39,7 +39,7 @@ c1, c2 = st.columns(2)
 c1.metric("Количество фильмов", f["название фильма"].nunique())
 c2.metric("Средний рейтинг IMDb", round(f.drop_duplicates("название фильма")["рейтинг IMDb"].mean(), 2))
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs(["Карта", "Рейтинг", "Ремейки", "Песни", "Время действий в фильме"])
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(["Карта", "Рейтинг", "Ремейки", "Песни", "Время действий в фильме", "Места действий в фильмах"])
 
 with tab1:
     pts = f.rename(columns={"широта": "lat", "долгота": "lon", }).dropna(subset = ["lat", "lon"])
@@ -76,6 +76,14 @@ with tab5:
     st.subheader("В какое время происходят события фильмов")
     st.dataframe(
         f[["название фильма", "имя принцессы", "время действий в мультфильме"]],
+        use_container_width=True,
+        hide_index=True
+    )
+
+with tab6:
+    st.subheader("Места действий в самих фильмах")
+    st.dataframe(
+        f[["название фильма", "место действия в фильме"]]б
         use_container_width=True,
         hide_index=True
     )

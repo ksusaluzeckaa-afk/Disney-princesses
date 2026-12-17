@@ -83,7 +83,7 @@ with tab5:
 with tab6:
     st.subheader("Места действий в самих фильмах")
     st.dataframe(
-        f[["название фильма", "место действия в фильме"]]б
+        f[["название фильма", "место действия в фильме"]],
         use_container_width=True,
         hide_index=True
     )
